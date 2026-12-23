@@ -1,0 +1,1 @@
+import bcrypt from 'bcryptjs'; let input=''; process.stdin.setEncoding('utf8'); process.stdin.on('data',d=>input+=d); process.stdin.on('end',async()=>{const password=input.replace(/\r?\n$/,''); if(password.length<6||Buffer.byteLength(password,'utf8')>72){console.error('密码至少 6 个字符，且 UTF-8 编码不超过 72 字节');process.exit(1)} console.log(await bcrypt.hash(password,12));});
